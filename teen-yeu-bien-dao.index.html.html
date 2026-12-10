@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teen Yêu Biển Đảo - Hệ sinh thái Giáo dục Số & Kết nối Cộng đồng | Nhóm CCAD Đà Nẵng</title>
+  <meta name="description" content="Cổng thông tin giáo dục tương tác về biển đảo Việt Nam, Địa lí - Lịch sử, Kế hoạch L27 và Học liệu hòa nhập của nhóm CCAD - Trường THCS Hồ Nghinh (CS2: THCS Lý Thường Kiệt), Đà Nẵng." />
+  
+  <!-- Tải Tailwind CSS qua CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tải Google Fonts: Be Vietnam Pro & Montserrat hỗ trợ tiếng Việt hoàn hảo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tải thư viện Icon Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Cấu hình bảng màu thương hiệu dự án Teen Yêu Biển Đảo -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              deep: '#003B5C',    // Xanh đại dương sâu - Chủ quyền & Bền vững
+              primary: '#0077B6', // Xanh ngọc biển - Công nghệ & Tri thức
+              light: '#E0F2FE',   // Xanh biển nhạt - Nền dịu mắt
+              surface: '#F8FAFC'  // Trắng tinh khiết
+            },
+            sun: {
+              gold: '#FFB703',    // Vàng nắng / Sao vàng - Điểm nhấn & Khát vọng
+              amber: '#FB8500'
+            }
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            display: ['"Montserrat"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Hiệu ứng sóng biển nhẹ nhàng và đổ bóng cao cấp */
+    .hero-pattern {
+      background-color: #003B5C;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 119, 182, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(255, 183, 3, 0.15) 0%, transparent 45%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #0077B6;
+    }
+  </style>
+</head>
+<body class="bg-ocean-surface text-slate-800 font-sans antialiased selection:bg-sun-gold selection:text-ocean-deep">
+
+  <!-- =====================================================================
+       1. THANH ĐIỀU HƯỚNG (NAVBAR)
+       ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo Dự án -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-deep to-ocean-primary flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <i data-lucide="compass" class="w-6 h-6 text-sun-gold"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-ocean-deep block leading-none">
+              TEEN YÊU BIỂN ĐẢO
+            </span>
+            <span class="text-[11px] font-medium text-ocean-primary tracking-wider uppercase block mt-1">
+              Nhóm CCAD • Đà Nẵng
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <a href="#di-san" class="hover:text-ocean-primary transition-colors">Di sản CCAD</a>
+          <a href="#kho-ung-dung" class="hover:text-ocean-primary transition-colors">Kho Ứng dụng & L27</a>
+          <a href="#rap-chieu-phim" class="hover:text-ocean-primary transition-colors">Thư viện Video</a>
+          <a href="#kho-ung-dung" onclick="filterApps('hskt')" class="hover:text-ocean-primary transition-colors flex items-center gap-1">
+            <i data-lucide="heart-handshake" class="w-4 h-4 text-rose-500"></i> Góc Hòa nhập (HSKT)
+          </a>
+          <a href="#cong-dong" class="hover:text-ocean-primary transition-colors">Đồng hành & Gây quỹ</a>
+        </nav>
+
+        <!-- Nút CTA & Menu Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#kho-ung-dung" class="hidden sm:inline-flex items-center gap-2 bg-sun-gold hover:bg-amber-400 text-ocean-deep font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Khám phá Kho Học liệu
+          </a>
+          <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2.5 rounded-xl text-ocean-deep hover:bg-slate-100 transition-colors">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#di-san" class="block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-ocean-light hover:text-ocean-deep">Di sản & Hành trình CCAD</a>
+      <a href="#kho-ung-dung" class="block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-ocean-light hover:text-ocean-deep">Kho Ứng dụng & Kế hoạch L27</a>
+      <a href="#rap-chieu-phim" class="block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-ocean-light hover:text-ocean-deep">Thư viện Video YouTube</a>
+      <a href="#kho-ung-dung" onclick="filterApps('hskt')" class="block px-4 py-3 rounded-xl font-semibold text-rose-600 hover:bg-rose-50">Góc Học tập Hòa nhập (HSKT)</a>
+      <a href="#cong-dong" class="block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-ocean-light hover:text-ocean-deep">Sáng tạo & Đồng hành CSR</a>
+      <div class="pt-2">
+        <a href="#kho-ung-dung" class="w-full flex justify-center items-center gap-2 bg-ocean-deep text-white font-bold py-3 rounded-xl">
+          <i data-lucide="layers" class="w-4 h-4 text-sun-gold"></i> Vào Kho Học liệu Mở
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION (BANNER CHÍNH)
+       ===================================================================== -->
+  <section class="hero-pattern relative overflow-hidden text-white pt-14 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Họa tiết sóng trang trí nền -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#ffffff" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Nhãn giải thưởng -->
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-sun-gold mb-6">
+          <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+          <span>Dự án đạt Giải Khuyến khích Sáng kiến vì Cộng đồng Toàn quốc • Nhóm CCAD Đà Nẵng</span>
+        </div>
+
+        <!-- Tiêu đề lớn -->
+        <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-6">
+          Lan tỏa Tình yêu <span class="text-sun-gold">Biển đảo Việt Nam</span> qua Công nghệ & Sáng tạo Giáo dục
+        </h1>
+
+        <!-- Mô tả sứ mệnh -->
+        <p class="text-base sm:text-lg lg:text-xl text-sky-100/90 max-w-3xl mx-auto leading-relaxed mb-10 font-light">
+          Hệ sinh thái học liệu mở quy tụ tri thức Địa lí – Lịch sử, bản đồ số cập nhật, ứng dụng tương tác và góc học tập hòa nhập dành cho học sinh, giáo viên và cộng đồng yêu biển đảo.
+        </p>
+
+        <!-- 2 Nút hành động chính -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <button onclick="openAppModal('l27')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sun-gold hover:bg-amber-400 text-ocean-deep font-extrabold px-7 py-4 rounded-2xl shadow-lg shadow-amber-500/20 transition-all hover:-translate-y-0.5 text-base">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            Trải nghiệm Lịch Biển Đảo L27
+          </button>
+          <a href="#kho-ung-dung" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold px-7 py-4 rounded-2xl backdrop-blur-sm transition-all text-base">
+            <i data-lucide="grid" class="w-5 h-5 text-sun-gold"></i>
+            Vào Kho Ứng dụng Học tập
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Thẻ thống kê ấn tượng -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
+        <div class="bg-white/10 border border-white/15 backdrop-blur-md rounded-2xl p-5 text-center">
+          <div class="font-display font-black text-2xl sm:text-3xl text-sun-gold mb-1">10+ Năm</div>
+          <div class="text-xs sm:text-sm text-sky-100 font-medium">Hành trình bền bỉ từ 2015</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 backdrop-blur-md rounded-2xl p-5 text-center">
+          <div class="font-display font-black text-2xl sm:text-3xl text-white mb-1">34 Tỉnh/TP</div>
+          <div class="text-xs sm:text-sm text-sky-100 font-medium">Bản đồ hành chính cập nhật</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 backdrop-blur-md rounded-2xl p-5 text-center">
+          <div class="font-display font-black text-2xl sm:text-3xl text-sun-gold mb-1">100% Mở</div>
+          <div class="text-xs sm:text-sm text-sky-100 font-medium">Học liệu số miễn phí cộng đồng</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 backdrop-blur-md rounded-2xl p-5 text-center">
+          <div class="font-display font-black text-2xl sm:text-3xl text-white mb-1">Toàn cầu</div>
+          <div class="text-xs sm:text-sm text-sky-100 font-medium">Kết nối BC & UNESCO-APEID</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. PHÂN KHU 1: HÀNH TRÌNH DI SẢN & KẾT NỐI TOÀN CẦU (CCAD)
+       ===================================================================== -->
+  <section id="di-san" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-ocean-primary bg-ocean-light px-3.5 py-1.5 rounded-full mb-3">
+          Câu chuyện & Di sản
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ocean-deep mb-4">
+          Từ Mái trường Đà Nẵng đến Kết nối Toàn cầu
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          Hành trình chuyển mình không ngừng của thầy và trò <strong>Nhóm CCAD</strong> – nơi tình yêu biển đảo quê hương được nuôi dưỡng bằng tư duy khoa học, công nghệ số và tinh thần công dân toàn cầu.
+        </p>
+      </div>
+
+      <!-- Timeline 4 Cột / Mốc Thời Gian -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <!-- Mốc 1 -->
+        <div class="bg-ocean-surface border border-slate-200/80 rounded-3xl p-6 hover:shadow-lg hover:border-ocean-primary/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-ocean-deep text-white font-display font-bold text-sm px-3.5 py-1 rounded-xl">2015</span>
+              <i data-lucide="trophy" class="w-6 h-6 text-sun-gold"></i>
+            </div>
+            <h3 class="font-bold text-lg text-ocean-deep mb-2">Khởi nguồn & Giải thưởng Quốc gia</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Dự án <em>"Teen Yêu Biển Đảo"</em> ra đời tại Trường THCS Lý Thường Kiệt (Đà Nẵng), xuất sắc đạt <strong>Giải Khuyến khích Sáng kiến vì Cộng đồng</strong> toàn quốc.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/70 text-xs font-semibold text-ocean-primary">
+            Nền móng giáo dục chủ quyền
+          </div>
+        </div>
+
+        <!-- Mốc 2 -->
+        <div class="bg-ocean-surface border border-slate-200/80 rounded-3xl p-6 hover:shadow-lg hover:border-ocean-primary/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-ocean-primary text-white font-display font-bold text-sm px-3.5 py-1 rounded-xl">Hội nhập</span>
+              <i data-lucide="globe-2" class="w-6 h-6 text-ocean-primary"></i>
+            </div>
+            <h3 class="font-bold text-lg text-ocean-deep mb-2">Mạng lưới Quốc tế CCAD</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mở rộng giao lưu quốc tế qua sáng kiến <em>Global Eco-Twin</em>, kết nối hợp tác cùng Hội đồng Anh (British Council) và mạng lưới <strong>UNESCO-APEID</strong>.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/70 text-xs font-semibold text-ocean-primary">
+            Biển đảo & Môi trường bền vững
+          </div>
+        </div>
+
+        <!-- Mốc 3 -->
+        <div class="bg-ocean-surface border border-slate-200/80 rounded-3xl p-6 hover:shadow-lg hover:border-ocean-primary/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-emerald-600 text-white font-display font-bold text-sm px-3.5 py-1 rounded-xl">Tiếp nối</span>
+              <i data-lucide="school" class="w-6 h-6 text-emerald-600"></i>
+            </div>
+            <h3 class="font-bold text-lg text-ocean-deep mb-2">THCS Hồ Nghinh (Cơ sở 2)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Kế thừa trọn vẹn truyền thống từ THCS Lý Thường Kiệt, tiếp tục ươm mầm các câu lạc bộ sáng tạo số, bản đồ học đường và giáo dục hòa nhập tại Đà Nẵng.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/70 text-xs font-semibold text-emerald-700">
+            Ngôi nhà mới của những ý tưởng
+          </div>
+        </div>
+
+        <!-- Mốc 4 -->
+        <div class="bg-gradient-to-br from-ocean-deep to-ocean-primary text-white rounded-3xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-sun-gold text-ocean-deep font-display font-extrabold text-sm px-3.5 py-1 rounded-xl">2026 - 2027</span>
+              <i data-lucide="rocket" class="w-6 h-6 text-sun-gold"></i>
+            </div>
+            <h3 class="font-bold text-lg text-white mb-2">Hệ sinh thái Số & Kế hoạch L27</h3>
+            <p class="text-sm text-sky-100 leading-relaxed">
+              Số hóa toàn diện kho ứng dụng web nhẹ, bản đồ 34 đơn vị hành chính mới và bộ Lịch Biển Đảo 2027 hướng tới các sự kiện tầm cỡ quốc tế.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/15 text-xs font-semibold text-sun-gold">
+            Lan tỏa tri thức mở toàn quốc
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. PHÂN KHU 2: KHO HỌC LIỆU TƯƠNG TÁC & ỨNG DỤNG SỐ (TRÁI TIM WEBSITE)
+       ===================================================================== -->
+  <section id="kho-ung-dung" class="py-16 sm:py-24 bg-ocean-surface border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Tiêu đề & Nút quản lý link cho Thầy -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-ocean-primary bg-ocean-light px-3.5 py-1.5 rounded-full mb-3">
+            Trái tim của Hệ sinh thái
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ocean-deep">
+            Kho Học liệu Tương tác & Ứng dụng Số
+          </h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">
+            Các ứng dụng HTML5 siêu nhẹ, chạy mượt mà trên cả điện thoại, máy tính bảng và bảng tương tác lớp học mà không cần cài đặt.
+          </p>
+        </div>
+
+        <!-- Nút cấu hình dành riêng cho Giáo viên / Quản trị viên -->
+        <button onclick="openAdminModal()" class="self-start md:self-auto inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-ocean-deep border border-slate-300 font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all">
+          <i data-lucide="settings-2" class="w-4 h-4 text-ocean-primary"></i>
+          Quản lý / Gắn Link Ứng dụng
+        </button>
+      </div>
+
+      <!-- Thanh Bộ Lọc Danh Mục (Filter Tabs) -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-10" id="filter-container">
+        <button onclick="filterApps('all')" data-filter="all" class="filter-btn active bg-ocean-deep text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition-all">
+          Tất cả học liệu
+        </button>
+        <button onclick="filterApps('l27')" data-filter="l27" class="filter-btn bg-white text-slate-600 hover:bg-ocean-light hover:text-ocean-deep border border-slate-200 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all">
+          📅 Kế hoạch L27
+        </button>
+        <button onclick="filterApps('dialy')" data-filter="dialy" class="filter-btn bg-white text-slate-600 hover:bg-ocean-light hover:text-ocean-deep border border-slate-200 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all">
+          🗺️ Bản đồ & Địa lí
+        </button>
+        <button onclick="filterApps('lichsu')" data-filter="lichsu" class="filter-btn bg-white text-slate-600 hover:bg-ocean-light hover:text-ocean-deep border border-slate-200 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all">
+          🏛️ Lịch sử & Di sản
+        </button>
+        <button onclick="filterApps('hskt')" data-filter="hskt" class="filter-btn bg-white text-rose-600 hover:bg-rose-50 border border-rose-200 font-semibold text-sm px-5 py-2.5 rounded-xl transition-all">
+          ❤️ Học tập Hòa nhập (HSKT)
+        </button>
+      </div>
+
+      <!-- Lưới hiển thị các Thẻ Ứng Dụng (Được render tự động bằng JavaScript) -->
+      <div id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Nội dung thẻ sẽ được JavaScript đổ vào đây -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. PHÂN KHU 3: RẠP CHIẾU PHIM THU NHỎ (KÊNH YOUTUBE LYTHUONGKIETDNVN)
+       ===================================================================== -->
+  <section id="rap-chieu-phim" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-red-600 bg-red-50 px-3.5 py-1.5 rounded-full mb-3">
+            <i data-lucide="youtube" class="w-4 h-4"></i> Kênh YouTube Chính thức
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ocean-deep">
+            Rạp chiếu phim Thu nhỏ & Tư liệu Số
+          </h2>
+        </div>
+        <a href="https://www.youtube.com/@lythuongkietdnvn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition-all self-start md:self-auto">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          Thăm kênh @lythuongkietdnvn
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Khung trình chiếu chính (7 cột) -->
+        <div class="lg:col-span-7 bg-slate-900 rounded-3xl overflow-hidden shadow-xl border border-slate-800">
+          <div class="aspect-video bg-gradient-to-br from-ocean-deep via-slate-900 to-ocean-primary relative flex flex-col items-center justify-center p-6 text-center text-white">
+            <div class="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center shadow-lg mb-4 animate-pulse">
+              <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+            </div>
+            <h3 id="video-player-title" class="font-display font-bold text-xl sm:text-2xl mb-2">
+              Chuyện kể Hoàng Sa – Trường Sa & Chủ quyền Biển đảo
+            </h3>
+            <p id="video-player-desc" class="text-sm text-sky-200 max-w-md mb-6">
+              Tuyển tập phim tư liệu, hoạt cảnh sân khấu hóa và bài giảng trực quan của thầy trò nhóm CCAD Đà Nẵng.
+            </p>
+            <a id="video-player-link" href="https://www.youtube.com/@lythuongkietdnvn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-ocean-deep hover:bg-sun-gold font-bold text-sm px-6 py-3 rounded-xl transition-colors">
+              <i data-lucide="youtube" class="w-5 h-5 text-red-600"></i>
+              Xem trực tiếp trên YouTube
+            </a>
+          </div>
+          <div class="p-4 bg-slate-950 text-slate-400 text-xs flex items-center justify-between">
+            <span>Nguồn phát: Kênh giáo dục <strong class="text-white">@lythuongkietdnvn</strong></span>
+            <span>Chất lượng HD • Phục vụ giảng dạy</span>
+          </div>
+        </div>
+
+        <!-- Danh sách 3 Chuyên đề Video (5 cột) -->
+        <div class="lg:col-span-5 space-y-4">
+          <h3 class="font-bold text-lg text-ocean-deep mb-2 flex items-center gap-2">
+            <i data-lucide="list-video" class="w-5 h-5 text-ocean-primary"></i>
+            Danh sách Chuyên đề Nổi bật
+          </h3>
+
+          <!-- Chuyên đề 1 -->
+          <button onclick="selectVideo('Chuyện kể Hoàng Sa – Trường Sa', 'Hệ thống tư liệu lịch sử, bản đồ cổ và những câu chuyện xúc động về đội Hoàng Sa kiêm quản Bắc Hải.', 'https://www.youtube.com/@lythuongkietdnvn/search?query=hoang%20sa')" class="w-full text-left p-4 rounded-2xl border-2 border-ocean-primary bg-ocean-light/40 hover:bg-ocean-light transition-all group">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-ocean-deep text-sun-gold flex items-center justify-center shrink-0 font-bold">01</div>
+              <div>
+                <h4 class="font-bold text-ocean-deep group-hover:text-ocean-primary transition-colors">Chuyện kể Hoàng Sa – Trường Sa</h4>
+                <p class="text-xs text-slate-600 mt-1 line-clamp-2">Tư liệu lịch sử khẳng định chủ quyền thiêng liêng của Việt Nam đối với hai quần đảo.</p>
+              </div>
+            </div>
+          </button>
+
+          <!-- Chuyên đề 2 -->
+          <button onclick="selectVideo('Địa lí & Di sản Đà Nẵng', 'Khám phá đặc điểm tự nhiên, kinh tế biển, bán đảo Sơn Trà và chiều sâu văn hóa - lịch sử thành phố Đà Nẵng.', 'https://www.youtube.com/@lythuongkietdnvn/search?query=da%20nang')" class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-ocean-primary hover:bg-ocean-surface transition-all group">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-ocean-light text-ocean-deep flex items-center justify-center shrink-0 font-bold">02</div>
+              <div>
+                <h4 class="font-bold text-ocean-deep group-hover:text-ocean-primary transition-colors">Địa lí & Di sản Đà Nẵng</h4>
+                <p class="text-xs text-slate-600 mt-1 line-clamp-2">Học liệu giáo dục địa phương sinh động dành cho học sinh cấp THCS tại Đà Nẵng.</p>
+              </div>
+            </div>
+          </button>
+
+          <!-- Chuyên đề 3 -->
+          <button onclick="selectVideo('Hướng dẫn Làm học liệu số & Ứng dụng AI', 'Chia sẻ kinh nghiệm thiết kế bài giảng tương tác, ứng dụng HTML5 và công cụ số cho giáo viên.', 'https://www.youtube.com/@lythuongkietdnvn')" class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-ocean-primary hover:bg-ocean-surface transition-all group">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-ocean-light text-ocean-deep flex items-center justify-center shrink-0 font-bold">03</div>
+              <div>
+                <h4 class="font-bold text-ocean-deep group-hover:text-ocean-primary transition-colors">Hướng dẫn Làm học liệu số</h4>
+                <p class="text-xs text-slate-600 mt-1 line-clamp-2">Lan tỏa phương pháp chuyển đổi số trong dạy học Lịch sử – Địa lí tới đồng nghiệp cả nước.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. PHÂN KHU 4: MÔ HÌNH CỘNG ĐỒNG & ĐỒNG HÀNH PHÁT TRIỂN (CSR & SÁNG TẠO)
+       ===================================================================== -->
+  <section id="cong-dong" class="py-16 sm:py-24 bg-gradient-to-b from-ocean-surface to-ocean-light/50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-ocean-deep bg-sun-gold/30 px-3.5 py-1.5 rounded-full mb-3">
+          Chung tay Vì Cộng đồng
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ocean-deep mb-4">
+          Góc Sáng tạo Học đường & Đồng hành Bền vững
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Kết nối sức sáng tạo của tuổi trẻ cả nước với nguồn lực xã hội hóa minh bạch để duy trì kho học liệu mở và trao học bổng cho học sinh.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- CỘT 1: GÓC SÁNG TẠO HỌC ĐƯỜNG -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-ocean-light text-ocean-primary flex items-center justify-center">
+              <i data-lucide="palette" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-xl text-ocean-deep">Góc Sáng tạo Học đường</h3>
+              <p class="text-xs text-slate-500">Hưởng ứng tinh thần sáng tạo trẻ hướng tới APEC 2027</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+            Mời các bạn học sinh và quý thầy cô gửi bài viết cảm nghĩ, tranh vẽ biển đảo, ý tưởng thiết kế logo hoặc sản phẩm số để cùng trưng bày trên cổng thông tin.
+          </p>
+
+          <!-- Form gửi tác phẩm tương tác -->
+          <form id="creative-form" onsubmit="handleCreativeSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên tác giả *</label>
+                <input type="text" required placeholder="VD: Nguyễn Minh Anh" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-primary">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Trường / Đơn vị *</label>
+                <input type="text" required placeholder="VD: THCS Hồ Nghinh, Đà Nẵng" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-primary">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Thể loại tác phẩm</label>
+              <select class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-primary bg-white">
+                <option>Bài viết / Cảm nghĩ về Biển đảo quê hương</option>
+                <option>Tranh vẽ / Thiết kế đồ họa & Logo</option>
+                <option>Sản phẩm số / Ý tưởng ứng dụng học tập</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Link Drive tác phẩm hoặc Lời nhắn gửi *</label>
+              <textarea required rows="3" placeholder="Dán đường link Google Drive ảnh/bài viết hoặc nhập thông điệp của bạn..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ocean-primary"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-ocean-primary hover:bg-ocean-deep text-white font-bold py-3.5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Gửi Tác phẩm tới Ban Biên tập CCAD
+            </button>
+          </form>
+        </div>
+
+        <!-- CỘT 2: ĐỒNG HÀNH & GÂY QUỸ CỘNG ĐỒNG (CSR) -->
+        <div class="bg-ocean-deep text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col justify-between relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-sun-gold text-ocean-deep flex items-center justify-center">
+                <i data-lucide="hand-heart" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-white">Đồng hành & Gây quỹ Cộng đồng</h3>
+                <p class="text-xs text-sun-gold">Minh bạch • Phi lợi nhuận • Tái đầu tư giáo dục</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-sky-100 mb-6 leading-relaxed">
+              Để hệ thống học liệu mở hoạt động miễn phí 24/7 và mở rộng tới các trường vùng sâu, vùng xa, dự án trân trọng mời gọi sự chung tay từ các doanh nghiệp (CSR), phụ huynh và cựu học sinh:
+            </p>
+
+            <!-- 2 Gói đồng hành rõ ràng -->
+            <div class="space-y-4 mb-8">
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-sun-gold text-sm">1. Ấn phẩm Gây quỹ Khuyến học L27</span>
+                  <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">Sản phẩm thực tế</span>
+                </div>
+                <p class="text-xs text-sky-100 leading-relaxed">
+                  Đặt mua bộ <strong>Lịch bàn Biển Đảo 2027 (Bản in giới hạn)</strong> hoặc bộ <strong>Thẻ học Flashcards 34 Tỉnh/Thành & Biển đảo</strong>. 100% lợi nhuận dùng duy trì tên miền và trao học bổng cho học sinh vượt khó.
+                </p>
+              </div>
+
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-sun-gold text-sm">2. Doanh nghiệp Đồng hành Hạ tầng Số (CSR)</span>
+                  <span class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full">Tài trợ dự án</span>
+                </div>
+                <p class="text-xs text-sky-100 leading-relaxed">
+                  Tài trợ chi phí tên miền, lưu trữ đám mây và giải thưởng cuộc thi học sinh. Logo đơn vị được vinh danh trang trọng trên Cổng thông tin và Ứng dụng Lịch L27.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10">
+            <button onclick="openSponsorModal()" class="w-full bg-sun-gold hover:bg-amber-400 text-ocean-deep font-extrabold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-base">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+              Đăng ký Đồng hành / Đặt ấn phẩm L27
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FOOTER (CHÂN TRANG)
+       ===================================================================== -->
+  <footer class="bg-slate-950 text-slate-300 pt-14 pb-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+        <!-- Cột thông tin dự án -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-ocean-primary flex items-center justify-center text-white">
+              <i data-lucide="compass" class="w-6 h-6 text-sun-gold"></i>
+            </div>
+            <span class="font-display font-extrabold text-lg text-white">TEEN YÊU BIỂN ĐẢO</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Dự án giáo dục cộng đồng thuộc <strong>Nhóm CCAD</strong> – Trường THCS Hồ Nghinh (Cơ sở 2: Trường THCS Lý Thường Kiệt), thành phố Đà Nẵng.
+          </p>
+          <div class="inline-flex items-center gap-2 text-xs text-sun-gold bg-white/5 px-3 py-1.5 rounded-lg">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Hoàng Sa, Trường Sa là của Việt Nam
+          </div>
+        </div>
+
+        <!-- Liên kết nhanh -->
+        <div>
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-4">Khám phá Hệ sinh thái</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#di-san" class="hover:text-sun-gold transition-colors">Hành trình Di sản từ 2015</a></li>
+            <li><a href="#kho-ung-dung" class="hover:text-sun-gold transition-colors">Ứng dụng Lịch Biển Đảo L27</a></li>
+            <li><a href="#kho-ung-dung" class="hover:text-sun-gold transition-colors">Bản đồ Số 34 Đơn vị Hành chính</a></li>
+            <li><a href="#kho-ung-dung" onclick="filterApps('hskt')" class="hover:text-sun-gold transition-colors">Học liệu Hòa nhập (HSKT)</a></li>
+          </ul>
+        </div>
+
+        <!-- Kết nối & Liên hệ -->
+        <div>
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-4">Kết nối với Nhóm CCAD</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-ocean-primary shrink-0 mt-1"></i>
+              <span>Trường THCS Hồ Nghinh (Cơ sở 2: THCS Lý Thường Kiệt), Đà Nẵng</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="youtube" class="w-4 h-4 text-red-500 shrink-0"></i>
+              <a href="https://www.youtube.com/@lythuongkietdnvn" target="_blank" rel="noopener noreferrer" class="hover:text-white underline">
+                youtube.com/@lythuongkietdnvn
+              </a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-sun-gold shrink-0"></i>
+              <a href="mailto:ccad.danang@edu.vn" class="hover:text-white">ccad.danang@edu.vn</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>© 2026 Dự án Teen Yêu Biển Đảo - Nhóm CCAD Đà Nẵng. Phát hành theo giấy phép Học liệu Mở Cộng đồng.</p>
+        <p>Thiết kế tối ưu cho Giáo dục Số & Học tập Hòa nhập</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. CÁC MODAL TƯƠNG TÁC (XEM ỨNG DỤNG, QUẢN LÝ LINK, ĐỒNG HÀNH, THÔNG BÁO)
+       ===================================================================== -->
+  
+  <!-- Modal 1: Xem chi tiết & Mở Ứng dụng -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+      <button onclick="closeModal('app-modal')" class="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="app-modal-badge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-ocean-light text-ocean-primary mb-3"></div>
+      <h3 id="app-modal-title" class="font-display font-extrabold text-2xl text-ocean-deep mb-3"></h3>
+      <p id="app-modal-desc" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+      
+      <div class="bg-ocean-surface border border-slate-200 rounded-2xl p-4 mb-6">
+        <div class="text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+          <i data-lucide="link" class="w-3.5 h-3.5 text-ocean-primary"></i>
+          Đường dẫn chạy ứng dụng hiện tại:
+        </div>
+        <div id="app-modal-url-display" class="text-xs font-mono text-ocean-primary break-all bg-white p-2.5 rounded-lg border border-slate-200"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a id="app-modal-launch-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 bg-ocean-deep hover:bg-ocean-primary text-white font-bold py-3.5 px-5 rounded-xl text-center transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="external-link" class="w-4 h-4 text-sun-gold"></i>
+          Khởi chạy Ứng dụng Ngay
+        </a>
+        <button onclick="closeModal('app-modal'); openAdminModal();" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3.5 px-4 rounded-xl text-sm transition-colors">
+          Cập nhật Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Bảng Quản lý & Gắn Link Ứng dụng cho Thầy -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <button onclick="closeModal('admin-modal')" class="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="flex items-center gap-2.5 mb-2">
+        <i data-lucide="settings-2" class="w-6 h-6 text-ocean-primary"></i>
+        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-ocean-deep">Quản lý Đường dẫn Ứng dụng</h3>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 mb-6">
+        Thầy có thể dán trực tiếp đường link từ <strong>GitHub Pages, Vercel hoặc Google Drive</strong> cho từng ứng dụng bên dưới. Dữ liệu sẽ được lưu tự động trên trình duyệt này.
+      </p>
+
+      <div id="admin-links-form" class="space-y-4">
+        <!-- Các ô nhập link sẽ được tạo tự động bằng JS -->
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
+        <button onclick="resetAppLinks()" class="text-xs font-semibold text-rose-600 hover:underline">
+          Khôi phục link mặc định
+        </button>
+        <div class="flex gap-3">
+          <button onclick="closeModal('admin-modal')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Đóng</button>
+          <button onclick="saveAppLinks()" class="px-6 py-2.5 rounded-xl bg-ocean-deep hover:bg-ocean-primary text-white font-bold text-sm shadow">
+            Lưu Thay Đổi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Đăng ký Đồng hành & Đặt ấn phẩm L27 -->
+  <div id="sponsor-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('sponsor-modal')" class="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sun-gold/30 text-ocean-deep mb-2">
+        Kết nối Cộng đồng & CSR
+      </span>
+      <h3 class="font-display font-extrabold text-2xl text-ocean-deep mb-2">Đăng ký Đồng hành / Đặt ấn phẩm</h3>
+      <p class="text-sm text-slate-600 mb-5">
+        Để lại thông tin bên dưới, đại diện <strong>Nhóm CCAD (Trường THCS Hồ Nghinh, Đà Nẵng)</strong> sẽ liên hệ trực tiếp và gửi thông tin chi tiết.
+      </p>
+
+      <form onsubmit="handleSponsorSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Họ tên / Tên Doanh nghiệp *</label>
+          <input type="text" required placeholder="Nhập tên cá nhân hoặc đơn vị..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại / Zalo / Email liên hệ *</label>
+          <input type="text" required placeholder="VD: 0905 xxx xxx hoặc email@domain.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Hình thức quan tâm</label>
+          <select class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option>Đặt bộ Lịch bàn Biển Đảo 2027 (Gây quỹ khuyến học)</option>
+            <option>Đặt bộ Thẻ học Flashcards 34 Tỉnh/Thành & Biển đảo</option>
+            <option>Tài trợ Doanh nghiệp (CSR) duy trì hạ tầng số</option>
+            <option>Kết nối chuyên môn / Giao lưu trường bạn</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-sun-gold hover:bg-amber-400 text-ocean-deep font-extrabold py-3.5 rounded-xl shadow mt-2">
+          Xác nhận Gửi Thông tin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Thông báo phản hồi (Thay thế alert()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-ocean-deep text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/15 flex items-center gap-3 max-w-sm">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-sun-gold shrink-0"></i>
+    <span id="toast-message" class="text-sm font-medium"></span>
+  </div>
+
+  <!-- =====================================================================
+       9. JAVASCRIPT XỬ LÝ TƯƠNG TÁC & DỮ LIỆU HỌC LIỆU
+       ===================================================================== -->
+  <script>
+    /**
+     * DỮ LIỆU MẶC ĐỊNH CỦA KHO ỨNG DỤNG
+     * Thầy có thể sửa trực tiếp các đường dẫn 'url' tại đây hoặc dùng nút "Quản lý / Gắn Link Ứng dụng" trên giao diện.
+     */
+    const DEFAULT_APPS = [
+      {
+        id: 'l27',
+        category: 'l27',
+        badge: 'Kế hoạch L27 • Nổi bật',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        title: 'Ứng dụng Lịch Biển Đảo 2027 (Kế hoạch L27)',
+        description: 'Lịch tương tác đa năng chủ đề biển đảo Việt Nam và hội nhập quốc tế (APEC 2027), tích hợp các cột mốc lịch sử hải quân, ngày lễ môi trường biển và kế hoạch học tập cho giáo viên & học sinh THCS.',
+        icon: 'calendar-days',
+        iconBg: 'bg-sun-gold/20 text-amber-700',
+        tags: ['HTML5 Nhẹ', 'Lịch 2027', 'Biển đảo & Quốc tế'],
+        url: 'https://github.com/lythuongkietdnvn/lich-bien-dao-l27'
+      },
+      {
+        id: 'bando34',
+        category: 'dialy',
+        badge: 'Bản đồ & Địa lí',
+        badgeColor: 'bg-sky-100 text-ocean-deep',
+        title: 'Bản đồ Số Việt Nam Mới (34 Đơn vị Hành chính)',
+        description: 'Công cụ trực quan hóa địa lí hành chính Việt Nam cập nhật 34 tỉnh/thành phố, đường bờ biển dài 3.260km, các vịnh biển đẹp và vị trí chiến lược của hai quần đảo Hoàng Sa – Trường Sa.',
+        icon: 'map-pinned',
+        iconBg: 'bg-ocean-light text-ocean-primary',
+        tags: ['Bản đồ số', '34 Tỉnh/Thành', 'Hoàng Sa - Trường Sa'],
+        url: 'https://github.com/lythuongkietdnvn/ban-do-viet-nam-34'
+      },
+      {
+        id: 'quiz-sudia',
+        category: 'lichsu',
+        badge: 'Lịch sử & Di sản',
+        badgeColor: 'bg-indigo-100 text-indigo-800',
+        title: 'Trò chơi Chinh phục Lịch sử – Địa lí & Di sản',
+        description: 'Hệ thống câu hỏi trắc nghiệm tương tác theo từng bài học chương trình GDPT 2018, giúp học sinh ôn tập kiến thức Lịch sử – Địa lí và di sản Đà Nẵng hào hứng như một trò chơi.',
+        icon: 'gamepad-2',
+        iconBg: 'bg-indigo-100 text-indigo-700',
+        tags: ['Trò chơi ôn tập', 'GDPT 2018', 'Đa thiết bị'],
+        url: 'https://github.com/lythuongkietdnvn/chinh-phuc-su-dia'
+      },
+      {
+        id: 'hskt-app',
+        category: 'hskt',
+        badge: 'Giáo dục Hòa nhập • Tinh giản 50%',
+        badgeColor: 'bg-rose-100 text-rose-700',
+        title: 'Góc Học tập Hòa nhập (Dành cho Học sinh Khuyết tật)',
+        description: 'Bộ ứng dụng ôn tập thiết kế nhân văn theo mức độ tinh giản 50% kiến thức trọng tâm, giao diện cỡ chữ lớn, tương phản cao, kết hợp hình ảnh và âm thanh trực quan giúp HSKT dễ dàng tiếp thu.',
+        icon: 'heart-handshake',
+        iconBg: 'bg-rose-100 text-rose-600',
+        tags: ['Nhân văn', 'Cỡ chữ lớn', 'Trực quan sinh động'],
+        url: 'https://github.com/lythuongkietdnvn/hoc-tap-hoa-nhap-hskt'
+      }
+    ];
+
+    // Khởi tạo danh sách ứng dụng từ localStorage (nếu thầy đã tùy chỉnh) hoặc dùng mặc định
+    let appsData = JSON.parse(localStorage.getItem('tybd_apps_v1')) || DEFAULT_APPS;
+    let currentFilter = 'all';
+
+    // Khởi tạo icon Lucide và render giao diện khi tải trang
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderApps();
+      setupMobileMenu();
+    });
+
+    // Xử lý đóng/mở menu trên điện thoại
+    function setupMobileMenu() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+      });
+      // Tự đóng menu khi bấm vào liên kết
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => menu.classList.add('hidden'));
+      });
+    }
+
+    // Hiển thị danh sách thẻ ứng dụng theo bộ lọc
+    function renderApps() {
+      const grid = document.getElementById('apps-grid');
+      const filtered = currentFilter === 'all' 
+        ? appsData 
+        : appsData.filter(app => app.category === currentFilter);
+
+      grid.innerHTML = filtered.map(app => `
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-ocean-primary/40 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-12 h-12 rounded-2xl ${app.iconBg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                <i data-lucide="${app.icon}" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full ${app.badgeColor}">
+                ${app.badge}
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-ocean-deep mb-2.5 group-hover:text-ocean-primary transition-colors">
+              ${app.title}
+            </h3>
+            
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              ${app.description}
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-2 mb-6">
+              ${app.tags.map(tag => `
+                <span class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg">
+                  #${tag}
+                </span>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+              <button onclick="openAppModal('${app.id}')" class="flex-1 bg-ocean-deep hover:bg-ocean-primary text-white font-bold text-sm py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="play-circle" class="w-4 h-4 text-sun-gold"></i>
+                Mở Ứng dụng
+              </button>
+              <a href="${app.url}" target="_blank" rel="noopener noreferrer" title="Mở trực tiếp trong tab mới" class="p-3 rounded-xl border border-slate-200 hover:bg-ocean-light text-ocean-deep transition-colors">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // Lọc danh mục ứng dụng
+    function filterApps(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-white', 'text-slate-600', 'text-rose-600', 'border-slate-200', 'border-rose-200');
+          btn.classList.add('bg-ocean-deep', 'text-white');
+        } else {
+          btn.classList.remove('bg-ocean-deep', 'text-white');
+          if (btn.dataset.filter === 'hskt') {
+            btn.classList.add('bg-white', 'text-rose-600', 'border-rose-200');
+          } else {
+            btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+          }
+        }
+      });
+      renderApps();
+    }
+
+    // Mở Modal chi tiết ứng dụng
+    function openAppModal(appId) {
+      const app = appsData.find(item => item.id === appId);
+      if (!app) return;
+
+      document.getElementById('app-modal-badge').textContent = app.badge;
+      document.getElementById('app-modal-title').textContent = app.title;
+      document.getElementById('app-modal-desc').textContent = app.description;
+      document.getElementById('app-modal-url-display').textContent = app.url;
+      document.getElementById('app-modal-launch-btn').href = app.url;
+
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    // Mở Modal Quản lý Link cho Thầy
+    function openAdminModal() {
+      const container = document.getElementById('admin-links-form');
+      container.innerHTML = appsData.map((app, index) => `
+        <div class="p-4 rounded-2xl bg-ocean-surface border border-slate-200">
+          <label class="block text-xs font-bold text-ocean-deep mb-1.5">
+            ${index + 1}. ${app.title}
+          </label>
+          <input type="url" id="input-url-${app.id}" value="${app.url}" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ocean-primary bg-white">
+        </div>
+      `).join('');
+
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+
+    // Lưu các đường dẫn mới
+    function saveAppLinks() {
+      appsData = appsData.map(app => {
+        const input = document.getElementById(`input-url-${app.id}`);
+        return {
+          ...app,
+          url: input && input.value.trim() ? input.value.trim() : app.url
+        };
+      });
+      localStorage.setItem('tybd_apps_v1', JSON.stringify(appsData));
+      renderApps();
+      closeModal('admin-modal');
+      showToast('Đã cập nhật đường dẫn các ứng dụng thành công!');
+    }
+
+    // Khôi phục link mặc định
+    function resetAppLinks() {
+      localStorage.removeItem('tybd_apps_v1');
+      appsData = [...DEFAULT_APPS];
+      renderApps();
+      openAdminModal();
+      showToast('Đã khôi phục đường dẫn mặc định.');
+    }
+
+    // Đổi chuyên đề video trên Rạp chiếu phim thu nhỏ
+    function selectVideo(title, desc, url) {
+      document.getElementById('video-player-title').textContent = title;
+      document.getElementById('video-player-desc').textContent = desc;
+      document.getElementById('video-player-link').href = url;
+      showToast(`Đã chọn chuyên đề: ${title}`);
+    }
+
+    // Mở Modal Đồng hành / Đặt ấn phẩm
+    function openSponsorModal() {
+      document.getElementById('sponsor-modal').classList.remove('hidden');
+    }
+
+    // Đóng Modal bất kỳ
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    // Xử lý gửi Form Sáng tạo học đường
+    function handleCreativeSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Cảm ơn bạn! Tác phẩm đã được gửi tới Ban Biên tập Teen Yêu Biển Đảo.');
+    }
+
+    // Xử lý gửi Form Đồng hành / Đặt ấn phẩm
+    function handleSponsorSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      closeModal('sponsor-modal');
+      showToast('Đã ghi nhận thông tin đồng hành! Nhóm CCAD sẽ liên hệ sớm nhất.');
+    }
+
+    // Hiển thị thông báo Toast thân thiện
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
